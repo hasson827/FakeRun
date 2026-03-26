@@ -197,15 +197,15 @@ fakerun convert route.gpx route.json
 
 ```
 ┏━━━━━━━━━━━━ 跑步实时统计 ━━━━━━━━━━━━┓
-┃                                       ┃
-┃  总距离:      123.4 m                 ┃
-┃  总时间:      00:00:45                ┃
-┃  当前配速:    06:12 min/km            ┃
-┃  当前速度:    9.62 km/h               ┃
-┃  最大速度:    10.15 km/h              ┃
-┃  完成圈数:    0                       ┃
-┃  当前第几圈:  1                       ┃
-┃                                       ┃
+┃                                    ┃
+┃  总距离:      123.4 m               ┃
+┃  总时间:      00:00:45              ┃
+┃  当前配速:    06:12 min/km          ┃
+┃  当前速度:    9.62 km/h             ┃
+┃  最大速度:    10.15 km/h            ┃
+┃  完成圈数:    0                     ┃
+┃  当前第几圈:  1                      ┃
+┃                                    ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ```
 
@@ -288,13 +288,13 @@ auto_reconnect: true
 # 跑步配置
 pace:
   mode: constant          # constant, variable, interval, progressive
-  base_speed: 2.5         # m/s (推荐 2.0-3.5)
+  base_speed: 3.3         # m/s (推荐 2.0-3.5)
   variation: 0.5
 
 route:
   file: "HNroute.txt"     # 默认路线文件
   format: auto            # auto, json, gpx, csv, txt
-  loop: false             # 默认不循环，只跑一圈
+  loop: true              # 默认循环
   interpolation_interval: 0.2
 
 # 面板刷新频率（秒）
@@ -313,9 +313,6 @@ auto_pause_threshold: 10
 # 日志配置
 log_level: INFO
 # log_file: "fakerun.log"
-
-# 用户配置（可选，用于卡路里计算）
-# user_weight: 70         # kg
 ```
 
 ## 项目结构

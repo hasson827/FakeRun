@@ -7,14 +7,14 @@ auto_reconnect: true
 
 # 跑步配置
 pace:
-  mode: constant  # constant, variable, interval, progressive
-  base_speed: 2.5  # m/s (推荐 2.0-3.5)
+  mode: constant # constant, variable, interval, progressive
+  base_speed: 3.3 # m/s (推荐 2.0-3.5)
   variation: 0.5
 
 route:
-  file: "HNroute.txt"  # 默认路线文件
-  format: auto         # auto, json, gpx, csv, txt
-  loop: false          # 默认不循环，只跑一圈
+  file: "HNroute.txt" # 默认路线文件
+  format: auto # auto, json, gpx, csv, txt
+  loop: true # 默认循环
   interpolation_interval: 0.2
 
 # 面板刷新频率（秒）
@@ -28,7 +28,7 @@ auto_pause_threshold: 10
 # GPS 噪声模拟（让跑步更真实）
 gps_noise:
   enabled: true
-  meters: 3.0  # 噪声范围（米）
+  meters: 3.0 # 噪声范围（米）
 
 # 日志配置
 log_level: INFO
