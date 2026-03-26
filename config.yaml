@@ -1,0 +1,38 @@
+# FakeRun 配置文件
+# 当运行 `sudo fakerun run` 不带参数时，会自动读取此文件
+
+# 设备配置
+device_timeout: 30
+auto_reconnect: true
+
+# 跑步配置
+pace:
+  mode: constant  # constant, variable, interval, progressive
+  base_speed: 2.5  # m/s (推荐 2.0-3.5)
+  variation: 0.5
+
+route:
+  file: "HNroute.txt"  # 默认路线文件
+  format: auto         # auto, json, gpx, csv, txt
+  loop: false          # 默认不循环，只跑一圈
+  interpolation_interval: 0.2
+
+# 面板刷新频率（秒）
+refresh_rate: 1.0
+
+# 统计配置
+enable_stats: true
+auto_pause: true
+auto_pause_threshold: 10
+
+# GPS 噪声模拟（让跑步更真实）
+gps_noise:
+  enabled: true
+  meters: 3.0  # 噪声范围（米）
+
+# 日志配置
+log_level: INFO
+# log_file: "fakerun.log"
+
+# 用户配置（可选，用于卡路里计算）
+# user_weight: 70  # kg
