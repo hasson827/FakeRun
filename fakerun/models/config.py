@@ -126,14 +126,6 @@ class Config(BaseModel):
         description="日志文件路径"
     )
     
-    # 用户配置
-    user_weight: Optional[float] = Field(
-        default=None,
-        gt=0,
-        lt=300,
-        description="用户体重 (kg)，用于卡路里计算"
-    )
-    
     @classmethod
     def from_yaml(cls, path: Path = Path("config.yaml")) -> "Config":
         """从 YAML 文件加载配置，默认读取当前目录的 config.yaml"""

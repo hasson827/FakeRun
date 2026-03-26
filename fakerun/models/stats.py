@@ -40,8 +40,6 @@ class RunningStats:
     laps: List[LapStats] = field(default_factory=list)
     current_lap: Optional[LapStats] = None
     
-    calories: Optional[float] = None  # 千卡
-    
     def start_new_lap(self) -> None:
         """开始新圈"""
         if self.current_lap:
@@ -70,29 +68,6 @@ class RunningStats:
         if elapsed > 0:
             self.avg_speed = self.total_distance / elapsed
     
-    def calculate_calories(self, weight_kg: float) -> float:
-        """根据体重计算卡路里消耗（简化公式）"""
-        # METs (代谢当量) 估算：
-        # - 慢跑 (8 km/h): ~8 METs
-        # - 快跑 (12 km/h): ~12 METs
-        
-        speed_kmh = self.avg_speed * 3.6
-        if speed_kmh < 6:
-            mets = 6.0
-        elif speed_kmh < 8:
-            mets = 8.0
-        elif speed_kmh < 10:
-            mets = 10.0
-        elif speed_kmh < 12:
-            mets = 11.5
-        else:
-            mets = 12.5
-        
-        # 卡路里 = METs * 体重(kg) * 时间(小时)
-        duration_hours = self.total_duration.total_seconds() / 3600
-        self.calories = mets * weight_kg * duration_hours
-        return self.calories
-    
     @property
     def elapsed_time(self) -> float:
         """获取已用时间（秒）"""
@@ -118,7 +93,6 @@ class RunningStats:
             "avg_speed_ms": round(self.avg_speed, 2),
             "max_speed_ms": round(self.max_speed, 2),
             "avg_pace_min_km": round((1000 / 60) / self.avg_speed, 2) if self.avg_speed > 0 else None,
-            "calories": round(self.calories, 2) if self.calories else None,
             "laps": [
                 {
                     "lap": lap.lap_number,

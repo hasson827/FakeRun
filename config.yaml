@@ -33,6 +33,3 @@ gps_noise:
 # 日志配置
 log_level: INFO
 # log_file: "fakerun.log"
-
-# 用户配置（可选，用于卡路里计算）
-# user_weight: 70  # kg
